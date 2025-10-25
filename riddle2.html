@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>photos</title>
+    <style>
+        .ed {
+            font-size: larger;
+            font-style: oblique;
+            height: fit-content;
+        }
+    </style>
+</head>
+<body style="background-image: url('c.gif'); background-repeat: no-repeat; background-size:cover;">
+    <h1 style="font-style: oblique; color: black;">Answer this now...!</h1>
+    <input type="text" class="ed" id="guess" placeholder="What was the first movie we watched in hostel?" style="width:600px;">
+    <button onclick="checknum()">Submit</button>
+    <p id="output"></p>
+
+    <script>
+        function checknum() {
+            var guess = document.getElementById("guess").value.trim().toLowerCase();
+            var correct = "hichki";
+            if (guess === correct) {
+                window.location.href = "b10.html";
+            } else {
+                document.getElementById("output").innerText = "Try again!";
+            }
+        }
+    </script>
+</body>
+</html>

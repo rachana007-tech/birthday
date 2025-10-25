@@ -1,0 +1,75 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+      background-color: #f0f8ff;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    h2 {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Win this to unclock my message</h1>
+  <h1>Rock Paper Scissors</h1>
+  <p>Choose one:</p>
+  <button onclick="play('rock')">Rock 🪨</button>
+  <button onclick="play('paper')">Paper 📄</button>
+  <button onclick="play('scissors')">Scissors ✂</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    function play(userChoice) {
+      const choices = ['rock', 'paper', 'scissors'];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+      
+      let result = '';
+      
+      if (userChoice === computerChoice) {
+        result = `Its a tie! You both chose ${userChoice}. Try again!`;
+      } else if (
+        (userChoice === 'rock' && computerChoice === 'scissors') ||
+        (userChoice === 'paper' && computerChoice === 'rock') ||
+        (userChoice === 'scissors' && computerChoice === 'paper')
+      ) {
+        result = ` congrats,You win! 🎉 You chose ${userChoice} and the computer chose ${computerChoice}. `;
+        document.getElementById('result').textContent = result;
+       
+        setTimeout(() => {
+          window.location.href = "last2.html"; 
+        }, 1600);
+        return;
+      } else {
+        result = `Try again, girl! 💪 The computer chose ${computerChoice}.`;
+      }
+
+      document.getElementById('result').textContent = result;
+    }
+  </script>
+</body>
+</html>
+

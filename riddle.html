@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+     <meta charset="UTF-8">
+        <meta name="viewport"
+        content="width=device-width,initial-scale=1.0">
+    <title>photos</title>
+    <style>
+        .ed{
+            font-size: larger;
+            font-style: oblique;
+            height: fit-content;
+            align-items: end;
+            align-content: end;
+
+        }
+    </style>
+</head>
+<body style="background-image:url(cat.jpg); background-repeat: no-repeat; background-size: cover;">
+      <h1 style="font-style: oblique; color: white;" >Somebody wants to wish you a happy birthday ,want to know who? then answer this...</h1>
+    <input type="number" class="ed" id="guess" placeholder="enter the first day we went to college(date)" style="width:400px;">
+    <button onclick="checknum()">Submit</button>
+    <p id="output"></p>
+  
+
+    <script>
+        var correct = 22;
+
+        function checknum() {
+            var guess = parseInt(document.getElementById("guess").value);
+            if (guess === correct) {
+               
+                window.location.href = "chot.html";
+            } else {
+                document.getElementById("output").innerText = "Try again!";
+            }
+        }
+    </script>
+</body>
+</html>
+
